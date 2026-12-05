@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = [
+    "veclia-proto",
+    "veclia-server",
+    "veclia-client", "veclia-gui", "veclia-tui", "veclia-core",
+]

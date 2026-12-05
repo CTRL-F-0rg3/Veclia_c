@@ -1,0 +1,22 @@
+[package]
+name = "veclia-core"
+version = "0.2.1"
+edition = "2024"
+
+[features]
+default = ["tor"]
+# Wbudowany Tor (arti): hostowanie .onion i laczenie przez Tor bez Orbota.
+tor = ["dep:arti-client", "dep:futures", "dep:tor-cell", "dep:tor-hsservice", "dep:tor-rtcompat", "dep:safelog"]
+
+[dependencies]
+anyhow = "1"
+arti-client = { version = "0.48", optional = true, features = ["tokio", "onion-service-client", "onion-service-service", "anyhow"] }
+futures = { version = "0.3.34", optional = true }
+safelog = { version = "0.10", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tor-cell = { version = "0.48.0", optional = true }
+tor-hsservice = { version = "0.48.0", optional = true }
+tor-rtcompat = { version = "0.48", optional = true, features = ["tokio"] }
+veclia-proto = { path = "../veclia-proto" }

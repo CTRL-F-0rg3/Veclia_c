@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Podstawowe uprawnienia okna glownego (zdarzenia, komendy aplikacji)",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

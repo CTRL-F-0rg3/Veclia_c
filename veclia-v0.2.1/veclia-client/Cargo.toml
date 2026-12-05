@@ -1,0 +1,11 @@
+[package]
+name = "veclia-client"
+version = "0.2.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+rpassword = "7"
+tokio = { version = "1", features = ["full"] }
+veclia-core = { path = "../veclia-core" }
+veclia-proto = { path = "../veclia-proto" }

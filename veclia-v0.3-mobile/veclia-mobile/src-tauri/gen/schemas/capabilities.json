@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Podstawowe uprawnienia okna glownego (zdarzenia, komendy aplikacji)","local":true,"windows":["main"],"permissions":["core:default"]}}

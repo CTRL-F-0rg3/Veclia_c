@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Veclia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="logo">▓▒░ VECLIA ░▒▓</span>
+  <button id="btn-menu" class="ghost hidden" aria-label="Ludzie">☰</button>
+</header>
+
+<main>
+  <!-- 1. polaczenie -->
+  <section id="s-connect" class="screen">
+    <div class="box">
+      <label>Adres serwera</label>
+      <input id="addr" placeholder="192.168.0.10:7777 lub xxxx.onion:7777" autocapitalize="off" autocomplete="off" spellcheck="false" inputmode="url">
+      <label class="check"><input type="checkbox" id="use-tor"> przez Tor (Orbot)</label>
+      <div id="tor-box" class="hidden">
+        <label>Proxy SOCKS5 Orbota</label>
+        <input id="proxy" value="127.0.0.1:9050" autocapitalize="off" autocomplete="off" spellcheck="false">
+        <p class="hint">Zainstaluj i uruchom Orbot (VPN/proxy) — wymagany dla adresów .onion.</p>
+      </div>
+      <button id="btn-connect" class="primary">POŁĄCZ</button>
+    </div>
+    <p id="status-connect" class="status"></p>
+  </section>
+
+  <!-- 2. logowanie do pokoju -->
+  <section id="s-auth" class="screen hidden">
+    <div class="box">
+      <p class="fp" id="fp"></p>
+      <label>Pokoje na serwerze (dotknij, aby wybrać)</label>
+      <div id="rooms" class="chips"></div>
+      <label>Pokój</label>
+      <input id="room" value="lobby" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <label>Login</label>
+      <input id="login" autocapitalize="off" autocomplete="username" spellcheck="false">
+      <label>Hasło</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <label>Nazwa wyświetlana <span class="dim">(tylko przy zakładaniu konta)</span></label>
+      <input id="display" autocomplete="off">
+      <label id="invite-label">Kod zaproszenia <span class="dim">(tylko jeśli pokój go wymaga)</span></label>
+      <input id="invite" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <button id="btn-login" class="primary">ZALOGUJ</button>
+        <button id="btn-register">ZAŁÓŻ KONTO</button>
+      </div>
+      <button id="btn-back" class="ghost">‹ rozłącz</button>
+    </div>
+    <p id="status-auth" class="status"></p>
+  </section>
+
+  <!-- 3. czat -->
+  <section id="s-chat" class="screen hidden">
+    <div id="msgs"></div>
+    <form id="composer" autocomplete="off">
+      <input id="draft" placeholder="napisz wiadomość…" autocomplete="off" enterkeyhint="send">
+      <button class="primary" type="submit">▶</button>
+    </form>
+    <aside id="drawer" class="hidden">
+      <div class="me">
+        <div id="me-avatar" class="avatar big"></div>
+        <div><div id="me-name"></div><button id="btn-avatar">Zmień awatar</button></div>
+        <input id="avatar-file" type="file" accept="image/*" class="hidden">
+      </div>
+      <h3>Ludzie</h3>
+      <div id="members"></div>
+      <button id="btn-leave">Rozłącz</button>
+    </aside>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

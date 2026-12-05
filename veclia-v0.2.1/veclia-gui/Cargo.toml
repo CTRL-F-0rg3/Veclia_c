@@ -1,0 +1,14 @@
+[package]
+name = "veclia-gui"
+version = "0.2.0"
+edition = "2024"
+
+[dependencies]
+iced = { version = "0.13", features = ["tokio", "advanced", "image"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+veclia-core = { path = "../veclia-core" }
+veclia-proto = { path = "../veclia-proto" }
+veclia-server = { path = "../veclia-server", default-features = false }
