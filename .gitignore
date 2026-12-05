@@ -7,3 +7,9 @@ node_modules/
 **/build/
 *.apk
 *.aab
+target/
+**/target/
+**/gen/android/app/build/
+**/.gradle/
+node_modules/
+**/node_modules/
