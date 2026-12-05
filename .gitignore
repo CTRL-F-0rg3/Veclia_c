@@ -1,1 +1,9 @@
 target/
+target/
+**/target/
+node_modules/
+**/node_modules/
+**/.gradle/
+**/build/
+*.apk
+*.aab
